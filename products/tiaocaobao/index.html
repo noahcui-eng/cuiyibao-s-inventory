@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跳槽宝 · 求职决策助手</title>
+<style>
+  :root{
+    --bg0:#141120; --bg1:#1f1830; --accent:#4f9cff; --accent2:#7a5cff; --muted:#8f87a8;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{
+    min-height:100vh; font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:#eee;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(122,92,255,.20), transparent 60%),
+      radial-gradient(900px 500px at 95% 10%, rgba(79,156,255,.16), transparent 60%),
+      linear-gradient(180deg, var(--bg0), var(--bg1));
+    padding:48px 20px 56px;
+  }
+  .wrap{ max-width:880px; margin:0 auto; }
+
+  .back{
+    display:inline-block; margin-bottom:26px; color:#b9b2cf; text-decoration:none; font-size:14px;
+    padding:8px 16px; border:1px solid rgba(255,255,255,.14); border-radius:999px;
+    transition:background .15s;
+  }
+  .back:hover{ background:rgba(255,255,255,.08); color:#fff; }
+
+  .hero{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-bottom:30px; }
+  .hero .logo{
+    width:88px; height:88px; border-radius:24px; display:flex; align-items:center; justify-content:center;
+    font-size:46px; background:linear-gradient(160deg,#4f9cff,#7a5cff);
+    box-shadow:0 14px 34px rgba(79,156,255,.35);
+  }
+  .hero h1{ font-size:34px; letter-spacing:2px; }
+  .hero p{ margin-top:8px; color:var(--muted); font-size:15px; }
+  .hero .tagline{ color:#cfd4ff; }
+
+  .card{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.10);
+    border-radius:20px; padding:26px 28px; margin-bottom:20px;
+  }
+  .card h2{ font-size:18px; margin-bottom:16px; letter-spacing:1px; color:#fff; }
+  .card h2::before{ content:''; display:inline-block; width:8px; height:18px; margin-right:10px;
+    border-radius:4px; background:linear-gradient(180deg,#4f9cff,#7a5cff); vertical-align:-3px; }
+
+  .feats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .feat{ padding:16px 18px; border-radius:14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
+  .feat .ic{ font-size:22px; }
+  .feat b{ display:block; margin:8px 0 4px; font-size:15px; }
+  .feat span{ color:#a9a2c4; font-size:13px; line-height:1.6; }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{ font-size:13px; padding:6px 14px; border-radius:999px; background:rgba(122,92,255,.16); color:#c9c2f0; border:1px solid rgba(122,92,255,.25); }
+
+  .actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:6px; }
+  .btn{
+    display:inline-block; padding:13px 26px; border-radius:999px; text-decoration:none; font-size:15px;
+    color:#fff; background:linear-gradient(180deg,#4f9cff,#7a5cff);
+    box-shadow:0 8px 22px rgba(122,92,255,.35); transition:transform .15s;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn.ghost{ background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); box-shadow:none; }
+
+  .note{ color:#8f87a8; font-size:13px; line-height:1.8; margin-top:14px; }
+  footer{ margin-top:40px; text-align:center; color:#5f5877; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">← 返回首页</a>
+
+  <div class="hero">
+    <div class="logo">💼</div>
+    <div>
+      <h1>跳槽宝</h1>
+      <p class="tagline">求职决策助手 · 先读懂你，再读懂岗位</p>
+      <p>上传简历生成职业画像，截图 JD 生成可执行的投递决策报告</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>它做什么</h2>
+    <div class="feats">
+      <div class="feat"><span class="ic">📄</span><b>简历自动建档</b><span>上传 PDF/DOCX/截图，自动提取并生成个人定位 + 职业性格倾向</span></div>
+      <div class="feat"><span class="ic">📸</span><b>JD 截图分析</b><span>截图识别岗位描述，生成 8 部分 AI 决策报告</span></div>
+      <div class="feat"><span class="ic">🧠</span><b>性格小测</b><span>22 题（大五 + 霍兰德），一键结合简历刷新画像</span></div>
+      <div class="feat"><span class="ic">📊</span><b>决策报告</b><span>打招呼话术 / 公司介绍 / 岗位评估 / 是否适合 / 投递建议 / 风评 / 工商背调 / 行动清单</span></div>
+      <div class="feat"><span class="ic">🔒</span><b>本地隐私</b><span>画像与报告只存浏览器，服务端不落库</span></div>
+      <div class="feat"><span class="ic">🧪</span><b>演示模式</b><span>未配置 AI Key 也能用示例数据体验完整流程</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>技术栈</h2>
+    <div class="chips">
+      <span class="chip">Node.js</span>
+      <span class="chip">React + Vite</span>
+      <span class="chip">OpenAI 兼容 AI 接口</span>
+      <span class="chip">视觉模型（截图 OCR）</span>
+      <span class="chip">响应式（桌面 / 移动端）</span>
+    </div>
+    <p class="note">这是一个带后端的全栈应用（AI 调用需要服务端），不是静态页面；代码已开源，可在本地运行或部署到支持 Node 的平台。</p>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="https://github.com/noahcui-eng/tiaocaobao" target="_blank" rel="noopener">查看源码 · GitHub ↗</a>
+    <a class="btn ghost" href="../../">返回作品集</a>
+  </div>
+
+  <footer>© CuiYibao · 跳槽宝</footer>
+</div>
+</body>
+</html>
