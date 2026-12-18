@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>我的小站 · 小游戏 & 产品</title>
 <style>
-  :root{
-    --bg0:#141120; --bg1:#1f1830; --card-text:#fff; --muted:#8f87a8;
-  }
+  :root{ --bg0:#141120; --bg1:#1f1830; --muted:#8f87a8; }
   *{ margin:0; padding:0; box-sizing:border-box; }
   html,body{ min-height:100%; }
   body{
@@ -24,48 +22,60 @@
   .wrap{ max-width:980px; margin:0 auto; }
 
   header{ text-align:center; margin-bottom:38px; }
-  header h1{
-    font-size:clamp(26px, 5vw, 40px); letter-spacing:2px; color:#fff;
-    text-shadow:0 6px 24px rgba(0,0,0,.5);
-  }
+  header h1{ font-size:clamp(26px, 5vw, 40px); letter-spacing:2px; color:#fff; text-shadow:0 6px 24px rgba(0,0,0,.5); }
   header p{ margin-top:10px; color:var(--muted); font-size:15px; letter-spacing:1px; }
 
-  .grid{
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr));
-    gap:18px;
-  }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:18px; }
   .tile{
-    position:relative; min-height:176px;
+    position:relative; min-height:176px; width:100%;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:8px; padding:22px 14px 18px; border-radius:20px; color:var(--card-text);
-    text-decoration:none; overflow:hidden;
+    gap:8px; padding:22px 14px 18px; border-radius:20px; color:#fff; overflow:hidden;
     box-shadow:0 10px 26px rgba(0,0,0,.35);
     transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    border:none; cursor:pointer; font-family:inherit; text-align:center;
   }
-  a.tile:hover{
-    transform:translateY(-7px);
-    box-shadow:0 18px 40px rgba(0,0,0,.5);
-  }
-  a.tile:active{ transform:translateY(-2px) scale(.98); }
-
+  .tile:hover{ transform:translateY(-7px); box-shadow:0 18px 40px rgba(0,0,0,.5); }
+  .tile:active{ transform:translateY(-2px) scale(.98); }
   .tile .icon{ font-size:46px; line-height:1; filter:drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
   .tile .title{ font-size:18px; font-weight:700; letter-spacing:1px; }
   .tile .desc{ font-size:12.5px; opacity:.88; }
   .tile .tag{
-    position:absolute; top:12px; right:12px;
-    font-size:11px; padding:3px 9px; border-radius:999px;
+    position:absolute; top:12px; right:12px; font-size:11px; padding:3px 9px; border-radius:999px;
     background:rgba(255,255,255,.22); backdrop-filter:blur(4px); letter-spacing:.5px;
   }
-  /* 占位磁贴（敬请期待） */
+  .tile .lock{ position:absolute; top:12px; left:12px; font-size:14px; }
   .tile.soon{
-    background:linear-gradient(160deg,#2a2440,#1d1930) !important;
-    color:#7c7597; cursor:default; box-shadow:none; border:1px dashed rgba(255,255,255,.12);
+    background:linear-gradient(160deg,#2a2440,#1d1930) !important; color:#7c7597;
+    cursor:default; box-shadow:none; border:1px dashed rgba(255,255,255,.12);
   }
   .tile.soon .icon{ filter:grayscale(1) opacity(.55); }
   .tile.soon .tag{ background:rgba(255,255,255,.08); color:#9d94bd; }
 
+  /* ---- 密码弹窗 ---- */
+  #pwMask{
+    position:fixed; inset:0; z-index:999; display:none; align-items:center; justify-content:center;
+    background:rgba(8,6,14,.72); backdrop-filter:blur(5px);
+  }
+  #pwMask.show{ display:flex; }
+  #pwBox{
+    width:min(360px, 90vw); background:#241d33; border:1px solid rgba(244,193,75,.35);
+    border-radius:20px; padding:28px 26px; box-shadow:0 24px 60px rgba(0,0,0,.6); text-align:center;
+  }
+  #pwBox .ic{ font-size:40px; }
+  #pwBox h3{ margin:10px 0 4px; font-size:20px; letter-spacing:1px; }
+  #pwBox p{ color:var(--muted); font-size:13px; margin-bottom:16px; }
+  #pwInput{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.3); color:#fff; font-size:16px; text-align:center; outline:none; letter-spacing:2px;
+  }
+  #pwInput:focus{ border-color:#f4c14b; }
+  #pwErr{ color:#ff6b5e; font-size:13px; min-height:18px; margin-top:8px; }
+  #pwBtns{ display:flex; gap:10px; margin-top:14px; }
+  #pwBtns button{ flex:1; padding:11px 0; border-radius:999px; border:none; cursor:pointer; font-size:15px; font-family:inherit; font-weight:bold; }
+  #pwOk{ background:linear-gradient(180deg,#ffd86b,#f4a92c); color:#2a1505; }
+  #pwCancel{ background:rgba(255,255,255,.1); color:#cfd4ff; }
+
   footer{ margin-top:44px; text-align:center; color:#5f5877; font-size:13px; letter-spacing:1px; }
-  footer a{ color:#9d94bd; text-decoration:none; }
 </style>
 </head>
 <body>
@@ -80,28 +90,99 @@
   <footer>© CuiYibao · 用爱发电 ❤️</footer>
 </div>
 
+<!-- 密码弹窗 -->
+<div id="pwMask">
+  <div id="pwBox">
+    <div class="ic" id="pwIcon">🍿</div>
+    <h3 id="pwTitle">崩爆米花</h3>
+    <p>请输入密码解锁</p>
+    <input id="pwInput" type="password" placeholder="密码" autocomplete="off">
+    <div id="pwErr"></div>
+    <div id="pwBtns">
+      <button id="pwCancel">取消</button>
+      <button id="pwOk">解锁</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// ====== 在这里增删磁贴：加一行就是一个新入口 ======
+// ====== 磁贴配置：加一行就是一个入口 ======
+// pass 是密码（改成你自己的；改成空字符串 '' 表示不设密码）
 const TILES = [
-  { icon:'🍿',  title:'崩爆米花',  desc:'老式摇把 · 街头爆米花机', href:'games/baomihua/',        tag:'小游戏', c1:'#ff8a3d', c2:'#e0473a' },
-  { icon:'💼',  title:'跳槽宝',    desc:'求职决策助手 · AI 分析 JD', href:'products/tiaocaobao/',   tag:'产品',   c1:'#4f9cff', c2:'#7a5cff' },
-  { icon:'🎮',  title:'新游戏',    desc:'敬请期待',                href:'',                        tag:'即将上线' },
-  { icon:'🕹️',  title:'新游戏',    desc:'敬请期待',                href:'',                        tag:'即将上线' },
-  { icon:'🎯',  title:'新游戏',    desc:'敬请期待',                href:'',                        tag:'即将上线' },
+  { icon:'🍿', title:'崩爆米花', desc:'老式摇把 · 街头爆米花机',   href:'games/baomihua/',      tag:'小游戏', c1:'#ff8a3d', c2:'#e0473a', pass:'baomihuabengbeng' },
+  { icon:'💼', title:'跳槽宝',   desc:'求职决策助手 · AI 分析 JD', href:'products/tiaocaobao/', tag:'产品',  c1:'#4f9cff', c2:'#7a5cff', pass:'zhaogehaogongzuoba' },
+  { icon:'🎮', title:'新游戏',   desc:'敬请期待',                  href:'',                      tag:'即将上线' },
+  { icon:'🕹️', title:'新游戏',   desc:'敬请期待',                  href:'',                      tag:'即将上线' },
+  { icon:'🎯', title:'新游戏',   desc:'敬请期待',                  href:'',                      tag:'即将上线' },
 ];
 
 const grid = document.getElementById('grid');
-grid.innerHTML = TILES.map(t => {
-  const inner =
-    '<span class="icon">'+t.icon+'</span>' +
-    '<span class="title">'+t.title+'</span>' +
-    '<span class="desc">'+t.desc+'</span>' +
-    '<span class="tag">'+t.tag+'</span>';
-  if(t.href){
-    return '<a class="tile" href="'+t.href+'" style="background:linear-gradient(160deg,'+t.c1+','+t.c2+')">'+inner+'</a>';
+const mask = document.getElementById('pwMask');
+const pwInput = document.getElementById('pwInput');
+const pwErr = document.getElementById('pwErr');
+const pwIcon = document.getElementById('pwIcon');
+const pwTitle = document.getElementById('pwTitle');
+let currentTile = null;
+
+// 本会话内记住解锁（关掉标签页后需重新输入）
+function isUnlocked(href){ try{ return sessionStorage.getItem('unlock:'+href) === '1'; }catch(e){ return false; } }
+function setUnlocked(href){ try{ sessionStorage.setItem('unlock:'+href, '1'); }catch(e){} }
+
+function render(){
+  grid.innerHTML = TILES.map(t => {
+    const inner =
+      '<span class="icon">'+t.icon+'</span>' +
+      '<span class="title">'+t.title+'</span>' +
+      '<span class="desc">'+t.desc+'</span>' +
+      '<span class="tag">'+t.tag+'</span>' +
+      (t.pass ? '<span class="lock">🔒</span>' : '');
+    if(!t.href){
+      return '<div class="tile soon">'+inner+'</div>';
+    }
+    return '<button class="tile" data-href="'+t.href+'" style="background:linear-gradient(160deg,'+(t.c1||'#555')+','+(t.c2||'#555')+')">'+inner+'</button>';
+  }).join('');
+}
+
+function openLock(tile){
+  currentTile = tile;
+  pwIcon.textContent = tile.icon;
+  pwTitle.textContent = tile.title;
+  pwInput.value = '';
+  pwErr.textContent = '';
+  mask.classList.add('show');
+  setTimeout(()=>pwInput.focus(), 30);
+}
+function closeLock(){
+  mask.classList.remove('show');
+  currentTile = null; pwInput.value = ''; pwErr.textContent = '';
+}
+function doUnlock(){
+  if(!currentTile) return;
+  if(pwInput.value === currentTile.pass){
+    setUnlocked(currentTile.href);
+    closeLock();
+    window.location.href = currentTile.href;
+  } else {
+    pwErr.textContent = '密码错误，请重试';
+    pwInput.select();
   }
-  return '<div class="tile soon">'+inner+'</div>';
-}).join('');
+}
+
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('.tile');
+  if(!btn || !btn.dataset.href) return;
+  const t = TILES.find(x => x.href === btn.dataset.href);
+  if(!t) return;
+  if(t.pass && !isUnlocked(t.href)){ openLock(t); }
+  else { window.location.href = t.href; }
+});
+
+document.getElementById('pwOk').addEventListener('click', doUnlock);
+document.getElementById('pwCancel').addEventListener('click', closeLock);
+pwInput.addEventListener('keydown', e => { if(e.key === 'Enter') doUnlock(); });
+mask.addEventListener('click', e => { if(e.target === mask) closeLock(); });
+
+render();
 </script>
 </body>
 </html>
