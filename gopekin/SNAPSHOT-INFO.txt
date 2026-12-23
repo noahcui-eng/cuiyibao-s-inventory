@@ -1,0 +1,5 @@
+GoPekin static snapshot
+Source: https://gopekin.com (sitemap)
+Snapshot date: 2026-12-23T07:47:21.343Z
+Pages: /, /trip, /explore-china, /guides, /pricing, /guides/destinations, /guides/culture-experiences, /guides/special-tours, /guides/beijing-travel-tips-first-time-visitors, /guides/beijing-hutong-culture, /guides/china-high-speed-rail-travel-guide, /guides/beijing-central-axis
+Note: JS removed (pure HTML+CSS). Interactive features (AI trip form, checkout, contact) are not available here.
